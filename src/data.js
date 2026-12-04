@@ -4,7 +4,6 @@ export const site = {
   location: 'Olón, Santa Elena',
   hours: 'Lun–Sáb · 9:00–18:00',
   instagram: 'https://www.instagram.com/',
-  github: 'https://github.com/cristhianl10',
 }
 
 export const navLinks = [

@@ -4,7 +4,6 @@ import Hero from './components/Hero.jsx'
 import Retreats from './components/Retreats.jsx'
 import Booking from './components/Booking.jsx'
 import Footer from './components/Footer.jsx'
-import DemoPill from './components/DemoPill.jsx'
 import { Casa, Manifesto, Testimonials } from './components/Sections.jsx'
 import { retreats } from './data.js'
 import { Check } from './components/Icons.jsx'
@@ -72,7 +71,6 @@ export default function App() {
       </main>
 
       <Footer />
-      <DemoPill />
 
       <div
         className={`toast${toast ? ' is-visible' : ''}`}
