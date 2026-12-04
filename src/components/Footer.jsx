@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { site } from '../data.js'
 import { ArrowRight, Close } from './Icons.jsx'
 
@@ -20,6 +20,17 @@ export default function Footer() {
   const [error, setError] = useState('')
   const [subscribed, setSubscribed] = useState(false)
   const [legal, setLegal] = useState(null)
+  const legalCloseRef = useRef(null)
+
+  useEffect(() => {
+    if (!legal) return
+    legalCloseRef.current?.focus()
+    const onKey = (event) => {
+      if (event.key === 'Escape') setLegal(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [legal])
 
   const subscribe = (event) => {
     event.preventDefault()
@@ -129,28 +140,36 @@ export default function Footer() {
 
       {legal && (
         <div
-          className="legal-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="legal-title"
+          className="legal-backdrop"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setLegal(null)
+          }}
         >
-          <button
-            type="button"
-            className="legal-close"
-            aria-label="Cerrar"
-            onClick={() => setLegal(null)}
+          <div
+            className="legal-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="legal-title"
           >
-            <Close size={18} />
-          </button>
-          <h4 id="legal-title">{legalCopy[legal].title}</h4>
-          <p>{legalCopy[legal].body}</p>
-          <button
-            type="button"
-            className="btn btn--forest"
-            onClick={() => setLegal(null)}
-          >
-            Entendido
-          </button>
+            <button
+              type="button"
+              className="legal-close"
+              aria-label="Cerrar"
+              onClick={() => setLegal(null)}
+              ref={legalCloseRef}
+            >
+              <Close size={18} />
+            </button>
+            <h4 id="legal-title">{legalCopy[legal].title}</h4>
+            <p>{legalCopy[legal].body}</p>
+            <button
+              type="button"
+              className="btn btn--forest"
+              onClick={() => setLegal(null)}
+            >
+              Entendido
+            </button>
+          </div>
         </div>
       )}
     </footer>

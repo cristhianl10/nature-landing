@@ -60,6 +60,7 @@ export default function Booking({ selected, onRemove, onBooked }) {
     }
 
     const booked = retreats.find((retreat) => retreat.id === form.retreat)
+    if (!booked) return
     setSubmitted({
       name: form.name.trim(),
       email: form.email.trim(),

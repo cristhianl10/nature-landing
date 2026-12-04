@@ -19,6 +19,12 @@ export default function Reveal({
       return
     }
 
+    const rect = el.getBoundingClientRect()
+    if (rect.top < window.innerHeight * 0.96) {
+      setShown(true)
+      return
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -26,7 +32,7 @@ export default function Reveal({
           observer.disconnect()
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+      { threshold: 0.04, rootMargin: '0px 0px -2% 0px' },
     )
 
     observer.observe(el)

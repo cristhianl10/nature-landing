@@ -43,13 +43,14 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
   scroll-behavior: smooth;
   scrollbar-color: var(--moss) var(--cream);
 }
 
 body {
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--cream);
   color: var(--forest);
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -183,10 +184,10 @@ ol {
 
 .reveal {
   opacity: 0;
-  transform: translateY(100px);
+  transform: translateY(36px);
   transition:
-    opacity 1.2s var(--ease),
-    transform 1.2s var(--ease);
+    opacity 0.85s var(--ease),
+    transform 0.85s var(--ease);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
@@ -445,8 +446,10 @@ ol {
 .hero-letter {
   display: inline-block;
   overflow: hidden;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
+  padding-top: 0.06em;
+  margin-top: -0.06em;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 
 .hero-letter > span {
@@ -487,7 +490,7 @@ ol {
 }
 
 .hero-float--a {
-  top: 17%;
+  top: 4%;
   left: 4%;
   width: clamp(110px, 19vw, 300px);
   aspect-ratio: 3 / 4;
@@ -495,7 +498,7 @@ ol {
 }
 
 .hero-float--b {
-  top: 13%;
+  top: 0%;
   right: 4%;
   width: clamp(100px, 16vw, 250px);
   aspect-ratio: 4 / 5;
@@ -507,8 +510,8 @@ ol {
 }
 
 .hero-float--c {
-  bottom: 24%;
-  left: 7%;
+  bottom: 2%;
+  left: 6%;
   width: clamp(80px, 10vw, 150px);
   aspect-ratio: 1;
   transform: rotate(8deg);
